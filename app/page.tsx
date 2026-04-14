@@ -23,11 +23,12 @@ export default function Page() {
 
   const validate = () => {
     setWarning('');
-    if (!url.trim()) return 'Blog post URL is required.';
-    try {
-      new URL(url);
-    } catch {
-      return 'Please enter a valid URL.';
+    if (url.trim()) {
+      try {
+        new URL(url);
+      } catch {
+        return 'Please enter a valid URL.';
+      }
     }
     if (cleanedKeywords.length < 1) return 'At least one keyword is required.';
     if (cleanedKeywords.length > MAX) return 'Maximum 5 keywords allowed.';
@@ -128,7 +129,7 @@ export default function Page() {
     <main className="mx-auto max-w-7xl space-y-8 p-6 md:p-10">
       <header className="space-y-2">
         <h1 className="text-3xl font-black tracking-tight">Pinterest Pin Generator</h1>
-        <p className="text-slate-600">Generate high-CTR Pinterest-ready 9:16 pin images from a blog post URL and up to 5 target keywords.</p>
+        <p className="text-slate-600">Generate high-CTR Pinterest-ready 9:16 pin images from up to 5 target keywords. Blog URL is optional context.</p>
       </header>
 
       <section className="grid gap-6 rounded-2xl border border-slate-200 bg-white p-6 lg:grid-cols-2">

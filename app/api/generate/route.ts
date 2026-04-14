@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server';
 import OpenAI from 'openai';
 import { generationRequestSchema } from '@/lib/validation';
-import { extractArticle } from '@/lib/extractArticle';
-import { summarizeArticle } from '@/lib/summarizeArticle';
 import { generatePinMetadata } from '@/lib/generatePinMetadata';
 import { generateBackgroundImage } from '@/lib/generateBackgroundImage';
 import { composePinImage } from '@/lib/composePinImage';
@@ -19,13 +17,11 @@ export async function POST(req: Request) {
 
     const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
-    const article = await extractArticle(parsed.url);
-    const articleSummary = await summarizeArticle(article.content, client);
     const metadata = await generatePinMetadata({
-      url: parsed.url,
-      articleTitle: article.title,
-      metaDescription: article.metaDescription,
-      articleSummary,
+      url: parsed.url || '',
+      articleTitle: '',
+      metaDescription: '',
+      articleSummary: 'No article summary provided. Generate high-quality Pinterest pin packages from keyword intent only.',
       keywords: parsed.keywords,
       client
     });
@@ -42,8 +38,8 @@ export async function POST(req: Request) {
     );
 
     return NextResponse.json({
-      articleTitle: article.title,
-      metaDescription: article.metaDescription,
+      articleTitle: '',
+      metaDescription: '',
       articleSummary: metadata.articleSummary,
       pins
     });

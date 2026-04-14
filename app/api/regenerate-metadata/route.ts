@@ -7,7 +7,7 @@ const schema = z.object({
   articleSummary: z.string().min(20),
   articleTitle: z.string(),
   metaDescription: z.string(),
-  url: z.string().url()
+  url: z.string().url().optional().or(z.literal(''))
 });
 
 export async function POST(req: Request) {
@@ -25,7 +25,7 @@ export async function POST(req: Request) {
         },
         {
           role: 'user',
-          content: `Generate one Pinterest pin metadata package for keyword: ${input.keyword}. Article title: ${input.articleTitle}. Meta description: ${input.metaDescription}. Summary: ${input.articleSummary}. URL: ${input.url}. Keep language simple and active. Include the exact keyword naturally for SEO. Background prompt must be for background only and reserve central space for overlay text. Make this concept visually distinct from other pins.`
+          content: `Generate one Pinterest pin metadata package for keyword: ${input.keyword}. Article title: ${input.articleTitle}. Meta description: ${input.metaDescription}. Summary: ${input.articleSummary}. URL: ${input.url || "not provided"}. Keep language simple and active. Include the exact keyword naturally for SEO. Background prompt must be for background only and reserve central space for overlay text. Make this concept visually distinct from other pins.`
         }
       ]
     });

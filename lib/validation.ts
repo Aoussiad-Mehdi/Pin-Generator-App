@@ -7,7 +7,7 @@ export const keywordsSchema = z
   .refine((keywords) => keywords.length <= 5, 'A maximum of 5 keywords is allowed.');
 
 export const generationRequestSchema = z.object({
-  url: z.string().url('Please provide a valid blog post URL.'),
+  url: z.string().url('Please provide a valid blog post URL.').optional().or(z.literal('')),
   keywords: keywordsSchema
 });
 

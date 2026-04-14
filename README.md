@@ -1,10 +1,10 @@
 # Pinterest Pin Generator
 
-A Next.js + TypeScript app that turns one blog post URL and 1-5 target keywords into downloadable Pinterest-ready 9:16 pins.
+A Next.js + TypeScript app that turns optional blog URL context and 1-5 target keywords into downloadable Pinterest-ready 9:16 pins.
 
 ## Features
 
-- URL extraction with article cleanup (Readability)
+- Keyword-first generation flow (blog URL context is optional)
 - Dynamic keyword input (1-5)
 - Exact-keyword text overlay on every pin image (centered, bold, readable)
 - One pin per keyword (never more)
@@ -46,13 +46,11 @@ Open http://localhost:3000
 ## API flow
 
 `POST /api/generate`
-1. Validate URL + keywords
-2. Fetch and extract article
-3. Summarize article
-4. Generate one metadata package per keyword
-5. Generate one background image per keyword
-6. Compose final PNGs by overlaying the **exact entered keyword** on each image
-7. Return base64 previews and metadata
+1. Validate keywords and optional URL
+2. Generate one metadata package per keyword
+3. Generate one background image per keyword
+4. Compose final PNGs by overlaying the **exact entered keyword** on each image
+5. Return base64 previews and metadata
 
 `POST /api/regenerate-image`
 - Regenerates only the visual background + composed image for one pin.
