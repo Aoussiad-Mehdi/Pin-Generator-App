@@ -21,11 +21,11 @@ export async function POST(req: Request) {
         {
           role: 'system',
           content:
-            'Return JSON only with keys: title, description, altText, styleDirection, colorDirection, visualDirection, backgroundImagePrompt, designReasoning. Description should be around 200-500 characters.'
+            'Return JSON only with keys: title, description, altText, styleDirection, colorDirection, visualDirection, backgroundImagePrompt, designReasoning. Use simple language, active voice, and clean punctuation. Make title and description SEO-friendly for the exact keyword. Description should be around 200-500 characters.'
         },
         {
           role: 'user',
-          content: `Generate one Pinterest pin metadata package for keyword: ${input.keyword}. Article title: ${input.articleTitle}. Meta description: ${input.metaDescription}. Summary: ${input.articleSummary}. URL: ${input.url}. Background prompt must be for background only and reserve central space for overlay text.`
+          content: `Generate one Pinterest pin metadata package for keyword: ${input.keyword}. Article title: ${input.articleTitle}. Meta description: ${input.metaDescription}. Summary: ${input.articleSummary}. URL: ${input.url}. Keep language simple and active. Include the exact keyword naturally for SEO. Background prompt must be for background only and reserve central space for overlay text. Make this concept visually distinct from other pins.`
         }
       ]
     });
