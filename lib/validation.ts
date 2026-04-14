@@ -11,20 +11,26 @@ export const generationRequestSchema = z.object({
   keywords: keywordsSchema
 });
 
-export const pinMetadataSchema = z.object({
-  keyword: z.string(),
-  title: z.string(),
-  description: z.string().min(200).max(500),
-  altText: z.string(),
-  styleDirection: z.string(),
-  colorDirection: z.string(),
-  visualDirection: z.string(),
-  backgroundImagePrompt: z.string(),
-  downloadFilename: z.string(),
+const descriptionSchema = z
+  .string()
+  .transform((value) => value.trim())
+  .refine((value) => value.length >= 120, 'Description must be at least 120 characters.')
+  .transform((value) => (value.length > 500 ? value.slice(0, 497).trimEnd() + '...' : value));
+
+export const pinMetadataDraftSchema = z.object({
+  keyword: z.string().optional(),
+  title: z.string().min(8),
+  description: descriptionSchema,
+  altText: z.string().min(10),
+  styleDirection: z.string().optional(),
+  colorDirection: z.string().optional(),
+  visualDirection: z.string().optional(),
+  backgroundImagePrompt: z.string().min(20).optional(),
+  downloadFilename: z.string().optional(),
   designReasoning: z.string().optional()
 });
 
 export const metadataResponseSchema = z.object({
   articleSummary: z.string(),
-  pins: z.array(pinMetadataSchema)
+  pins: z.array(pinMetadataDraftSchema)
 });

@@ -17,11 +17,32 @@ export async function POST(req: Request) {
     const response = await client.responses.create({
       model: 'gpt-4.1',
       text: { format: { type: 'json_object' } },
-      input: `Generate one Pinterest pin metadata package in JSON with keys title, description(200-500 chars), altText, styleDirection, colorDirection, visualDirection, backgroundImagePrompt, designReasoning for keyword: ${input.keyword}. Article title: ${input.articleTitle}. Meta description: ${input.metaDescription}. Summary: ${input.articleSummary}. URL: ${input.url}`
+      input: [
+        {
+          role: 'system',
+          content:
+            'Return JSON only with keys: title, description, altText, styleDirection, colorDirection, visualDirection, backgroundImagePrompt, designReasoning. Description should be around 200-500 characters.'
+        },
+        {
+          role: 'user',
+          content: `Generate one Pinterest pin metadata package for keyword: ${input.keyword}. Article title: ${input.articleTitle}. Meta description: ${input.metaDescription}. Summary: ${input.articleSummary}. URL: ${input.url}. Background prompt must be for background only and reserve central space for overlay text.`
+        }
+      ]
     });
 
-    const data = JSON.parse(response.output_text);
-    return NextResponse.json(data);
+    const data = JSON.parse(response.output_text) as Record<string, string>;
+    return NextResponse.json({
+      title: data.title ?? `${input.keyword} Ideas You Need to Save`,
+      description: data.description ?? `Discover actionable ${input.keyword} inspiration from this article with practical steps, visual examples, and smart tips you can apply today. Save this pin so you can revisit it whenever you need ideas and click through for the full post.`,
+      altText: data.altText ?? `Pinterest-style pin background featuring the topic ${input.keyword} with bold centered keyword overlay.`,
+      styleDirection: data.styleDirection ?? 'Modern Pinterest style with clean focal composition.',
+      colorDirection: data.colorDirection ?? 'High-contrast color palette for easy mobile readability.',
+      visualDirection: data.visualDirection ?? 'Centered composition with strong negative space for keyword text.',
+      backgroundImagePrompt:
+        data.backgroundImagePrompt ??
+        `Create a vertical Pinterest-style background image in 9:16 format for the topic "${input.keyword}". Keep it clean, modern, high-contrast, and leave center negative space for text overlay.`,
+      designReasoning: data.designReasoning ?? 'Prioritizes readability and CTR through clear hierarchy and contrast.'
+    });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : 'Failed to regenerate metadata' }, { status: 400 });
   }
